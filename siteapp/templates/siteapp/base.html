@@ -1,0 +1,225 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}My Portfolio{% endblock %}</title>
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  {% block head %}{% endblock %}
+
+  <style>
+    /* ---------- Variables & base ---------- */
+    :root{
+      --accent: #2563eb;
+      --text-dark: #0f172a;
+      --muted: #6b7280;
+      --hero-height-desktop: 100vh;
+      --hero-height-tablet: 60vh;
+      --hero-height-mobile: 44vh;
+      --max-width: 1200px;
+    }
+
+    *{box-sizing: border-box}
+
+    body{
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-dark);
+      background-color: #fff;
+      margin:0;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* ---------- NAV ---------- */
+    .navbar-brand { font-weight:700; letter-spacing:0.2px; }
+    .nav-link { color: rgba(15,23,42,0.85); }
+    .nav-link:hover { color: var(--accent); }
+
+    /* ---------- HERO / section1 ---------- */
+    .section1 {
+      position: relative;
+      background-image: url("{% static 'images/services.png' %}");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      min-height: var(--hero-height-desktop);
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+
+    .section1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+    .hero-inner{
+      position: relative; /* above overlay */
+      z-index: 5;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 48px 20px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 1;
+    }
+
+    /* left text area */
+    .hero-left{
+      max-width: 60%;
+      background: rgba(255,255,255,0.75); /* glass look */
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 30px rgba(12,15,20,0.06);
+      color: var(--text-dark);
+    }
+    .hero-left h1{ margin:0 0 6px; font-size: clamp(20px, 4vw, 36px); line-height:1.05; }
+    .hero-left h1 span{ color: var(--accent); }
+    .hero-left p.lead{ margin: 0 0 12px; color: var(--muted); font-size: clamp(12px, 2.5vw, 16px); }
+
+    .cta{
+      display:inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+    }
+
+    /* right icons / visual */
+    .hero-right{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      /* hide on very small screens for space */
+    }
+    .service-icon{
+      width:72px; height:72px; min-width:72px;
+      border-radius:10px;
+      background: rgba(255,255,255,0.95);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      box-shadow: 0 6px 18px rgba(12,15,20,0.06);
+      font-size:20px; color:var(--text-dark);
+      text-align:center; padding:6px;
+    }
+    .service-icon span{ display:block; font-size:11px; margin-top:6px; color:#475569 }
+
+    /* ---------- Content & footer ---------- */
+    main { padding-bottom: 40px; }
+    footer { background:#f8fafc; color:#475569; }
+
+    /* ---------- Responsive tweaks ---------- */
+
+    /* tablet */
+    @media (max-width: 992px){
+      .hero-inner{ padding: 36px 18px; gap:16px; }
+      .hero-left{ max-width: 65%; padding:16px; }
+      .hero-right .service-icon{ width:64px; height:64px; min-width:64px; }
+      :root{ --hero-height-desktop: var(--hero-height-tablet); }
+    }
+
+    /* small / mobile */
+    @media (max-width: 480px){
+      .section1{ min-height: var(--hero-height-mobile); background-position: top center; }
+      .hero-inner{ padding: 18px 14px; flex-direction: column; align-items: flex-start; gap:12px; }
+      .hero-left{ width:100%; max-width:100%; padding:12px; border-radius:10px; }
+      .hero-right{ width:100%; display:flex; justify-content:flex-start; gap:10px; overflow-x:auto; -webkit-overflow-scrolling: touch; }
+      .hero-right .service-icon{ width:56px; height:56px; min-width:56px; font-size:16px; }
+      .hero-left h1{ font-size: 18px; }
+      .hero-left p.lead{ font-size:13px; }
+      .cta{ padding:7px 10px; font-size:13px; }
+
+      /* make navbar compact */
+      .navbar .container { padding-left:10px; padding-right:10px; }
+      .nav-link { font-size:14px; padding: 6px 8px; }
+    }
+
+    /* target very small devices including 320px */
+    @media (max-width: 360px){
+      .hero-left h1{ font-size: 16px; }
+      .hero-right .service-icon{ width:48px; height:48px; min-width:48px; font-size:15px; }
+      .hero-left p.lead{ font-size:12px; }
+    }
+
+    /* accessibility / visual improvements */
+    .card, .btn { transition: box-shadow .18s ease, transform .12s ease; }
+    .card:hover{ transform: translateY(-4px); box-shadow: 0 12px 30px rgba(12,15,20,0.08); }
+    body{
+      margin-top: 70px;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg fixed-top navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'siteapp:home' %}">Manjunath WebWorks</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  {# Example hero (section1) usage — keep in base so every page can show a banner #}
+  <section class="section1" role="img" aria-label="Banner showing services">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <h1>Lightweight Web <span>Services</span></h1>
+        <p class="lead">Blogs • E-commerce • Landing pages • Portfolios — clean, fast, and responsive designs.</p>
+        <a class="cta" href="#services">Explore Services</a>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <div class="service-icon">
+          <!-- use emoji as placeholder; replace with SVG or <img> -->
+          ✍️
+          <span>Blog</span>
+        </div>
+        <div class="service-icon">
+          🛒
+          <span>e-Commerce</span>
+        </div>
+        <div class="service-icon">
+          📄
+          <span>Landing</span>
+        </div>
+        <div class="service-icon">
+          🖼️
+          <span>Portfolio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="text-center py-4">
+  © {{ now.year }} Manjunath WebWorks
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

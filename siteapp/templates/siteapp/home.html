@@ -1,0 +1,92 @@
+{% extends 'siteapp/base.html' %}
+{% load static %}
+{% block title %}Home - Portfolio{% endblock %}
+
+{% block content %}
+
+
+
+<section id="services" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Our Services</h2>
+
+    <div id="servicesCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        {% for slide in chunked_services %}
+          <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <div class="row justify-content-center">
+              {% for s in slide %}
+                <div class="col-md-4 mb-3 d-flex align-items-stretch">
+                  <div class="card shadow-sm w-100">
+                    {% if s.image %}
+                      <img src="{{ s.image.url }}" class="card-img-top" alt="{{ s.title }}" style="height:200px; object-fit:cover;">
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                      <h5 class="card-title text-center">
+                        <a href="{% url 'siteapp:home' %}?service={{ s.slug }}" class="text-decoration-none">{{ s.title }}</a>
+                      </h5>
+                      <p class="card-text flex-grow-1" style="font-size:16px; overflow:hidden; text-overflow:ellipsis;">
+                        {{ s.description }}
+                      </p>
+                      <a href="{% url 'siteapp:home' %}?service={{ s.slug }}" class="btn btn-primary mt-auto">View</a>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#servicesCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#servicesCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="portfolio" class="py-5 bg-light">
+  <div class="container">
+    <h3 class="mb-4 text-center"><b>Portfolio</b></h3>
+    <div class="row">
+      {% for p in projects %}
+      <div class="col-md-4 p-3">
+        <div class="card h-100 text-center shadow" >
+          {% if p.image %}
+          <img src="{{ p.image.url }}" style="height: 200px; object-fit: cover;" class="card-img-top" alt="{{ p.title }}">
+          {% endif %}
+          <div class="card-body d-flex flex-column">
+            <h5 class="bg-dark text-white p-2">{{ p.title }}</h5>
+            <p>{{ p.summary }}</p>
+            <a href="{{ p.get_absolute_url }}" class="btn btn-sm btn-outline-primary">View</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-5">
+  <div class="container">
+    <h3>Contact</h3>
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="alert alert-success">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+    <form method="post" class="row g-3">
+      {% csrf_token %}
+      <div class="col-md-6">{{ form.name }}</div>
+      <div class="col-md-6">{{ form.email }}</div>
+      <div class="col-12">{{ form.message }}</div>
+      <div class="col-12"><button class="btn btn-primary">Send</button></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

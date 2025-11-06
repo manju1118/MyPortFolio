@@ -1,0 +1,32 @@
+{% extends 'siteapp/base.html' %}
+{% load static %}
+{% block title %}{{ service.title }} - Services{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h2>{{ service.title }}</h2>
+    <p>{{ service.description }}</p>
+
+    <hr>
+    <h4 class="mt-4">Related Projects</h4>
+   
+   
+      
+      
+          <div class="card mb-3">
+            {% if project.image %}
+              <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+            {% endif %}
+            <div class="card-body">
+              <h5>{{ project.title }}</h5>
+              <p>{{ project.summary }}</p>
+            </div>
+          </div>
+        </div>
+     
+   
+    
+  </div>
+</section>
+{% endblock %}
